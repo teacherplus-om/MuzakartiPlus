@@ -9,55 +9,338 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#14213d;--gold:#f4a623;--teal:#0f8b8d;--bg:#f0f3f9;--card:#ffffff;--line:#e2e8f0;--text:#1e293b;--muted:#64748b;--shadow:0 10px 28px rgba(20,33,61,.08);--radius:18px}
-*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none;background:none}
-#portal{min-height:100%;display:flex;flex-direction:column}#portal.hidden{display:none}
-header{background:linear-gradient(135deg,var(--navy),#22386a 55%,var(--teal));color:#fff;padding:16px 14px 0;position:relative;overflow:hidden}
-header::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:rgba(244,166,35,.14);top:-170px;left:-90px;pointer-events:none}
-.header-inner{max-width:1080px;margin:0 auto;position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding-bottom:14px}
-.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:56px;height:56px;border-radius:14px;border:3px solid var(--gold);object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.25);background:var(--navy)}
-.brand h1{font-size:1.4rem;font-weight:900;line-height:1.2}.brand h1 span{color:var(--gold)}.brand p{font-size:.85rem;opacity:.9}
-.header-meta{margin-inline-start:auto;font-size:.88rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:8px 14px;border-radius:12px;text-align:left}.header-meta b{color:var(--gold);display:block}
-.hero-banner{max-width:1080px;margin:0 auto;padding:0 14px 22px;position:relative;z-index:1}
-.hero-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:16px;display:grid;grid-template-columns:1fr 240px;gap:16px;align-items:center;backdrop-filter:blur(6px)}
-.hero-card img{width:100%;height:190px;object-fit:cover;border-radius:14px;border:2px solid var(--gold);box-shadow:0 8px 22px rgba(0,0,0,.25)}
-.hero-text h2{font-size:1.3rem;font-weight:900;margin-bottom:6px}.hero-text p{opacity:.92;font-size:.95rem;margin-bottom:4px}
-.hero-text .tag{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;font-size:.8rem;padding:3px 11px;border-radius:999px;margin-top:6px}
-main{max-width:1080px;margin:0 auto;padding:22px 14px 40px;flex:1;width:100%}
-.section-title{font-size:1.2rem;font-weight:900;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.section-title::before{content:"";width:5px;height:22px;background:var(--gold);border-radius:3px}
-.grades{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-bottom:26px}
-.grade-btn{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;font-weight:800;font-size:1.1rem;color:var(--navy);transition:.15s;box-shadow:var(--shadow)}
-.grade-btn:hover,.grade-btn.active{border-color:var(--gold);background:var(--navy);color:#fff;transform:translateY(-2px)}
-.grade-btn small{display:block;font-size:.75rem;font-weight:600;opacity:.85;margin-top:2px}
-.subjects-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);min-height:220px}
-.subjects-panel .empty{text-align:center;color:var(--muted);padding:36px 16px;font-size:1rem}
-.subjects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.subj-card{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;transition:.15s}
-.subj-card:hover{border-color:var(--teal);box-shadow:0 6px 16px rgba(15,139,141,.12)}
-.subj-card h3{font-size:1rem;font-weight:800;color:var(--navy)}
-.subj-meta{font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px}
-.subj-meta span{background:#eef2ff;color:#3730a3;padding:2px 7px;border-radius:999px;font-weight:600}
-.subj-actions{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:10px;padding:8px 14px;font-weight:800;font-size:.88rem;transition:.15s}
-.btn-primary{background:var(--navy);color:#fff}.btn-primary:hover{background:#1b2a4a}
-.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{filter:brightness(1.05)}
-footer{background:var(--navy);color:#e2e8f0;text-align:center;padding:26px 14px}
-footer b{color:#fff;font-size:1.05rem}footer .gold{color:var(--gold)}footer a.gold{text-decoration:underline}
-footer small{display:block;margin-top:8px;opacity:.8;font-size:.85rem}footer .school-line{margin:6px 0;font-size:.95rem}
-#platform-view{display:none;position:fixed;inset:0;z-index:1000;background:#fff;flex-direction:column}
-#platform-view.active{display:flex}
-.platform-bar{flex:none;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 14px;box-shadow:0 2px 12px rgba(0,0,0,.2);z-index:2}
-.platform-bar .back-btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:800;padding:8px 16px;border-radius:10px;font-size:.92rem;display:inline-flex;align-items:center;gap:6px;transition:.15s}
-.platform-bar .back-btn:hover{background:var(--gold);color:var(--navy)}
-.platform-bar .title{font-weight:800;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
-.platform-bar .school{font-size:.8rem;opacity:.85;display:none}@media(min-width:700px){.platform-bar .school{display:block}}
-#platform-frame{flex:1;width:100%;border:none;background:#fff}
-@media(max-width:720px){.hero-card{grid-template-columns:1fr}.hero-card img{height:160px;order:-1}.header-meta{margin-inline-start:0;width:100%;text-align:center}.grades{grid-template-columns:repeat(4,1fr)}.grade-btn{font-size:.98rem;padding:12px 4px}}
-@media(max-width:420px){.grades{grid-template-columns:repeat(2,1fr)}}
+:root {
+  --navy: #14213d;
+  --gold: #f4a623;
+  --teal: #0f8b8d;
+  --bg: #f0f3f9;
+  --card: #ffffff;
+  --line: #e2e8f0;
+  --text: #1e293b;
+  --muted: #64748b;
+  --shadow: 0 10px 28px rgba(20,33,61,.08);
+  --radius: 18px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: 'Cairo', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+/* ===== Portal View ===== */
+#portal { min-height: 100%; display: flex; flex-direction: column; }
+#portal.hidden { display: none; }
+
+header {
+  background: linear-gradient(135deg, var(--navy), #22386a 55%, var(--teal));
+  color: #fff;
+  padding: 16px 14px 0;
+  position: relative;
+  overflow: hidden;
+}
+header::after {
+  content: "";
+  position: absolute;
+  width: 380px; height: 380px;
+  border-radius: 50%;
+  background: rgba(244,166,35,.14);
+  top: -170px; left: -90px;
+  pointer-events: none;
+}
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  border: 3px solid var(--gold);
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0,0,0,.25);
+  background: var(--navy);
+}
+.brand h1 { font-size: 1.4rem; font-weight: 900; line-height: 1.2; }
+.brand h1 span { color: var(--gold); }
+.brand p { font-size: .85rem; opacity: .9; }
+.header-meta {
+  margin-inline-start: auto;
+  font-size: .88rem;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.22);
+  padding: 8px 14px;
+  border-radius: 12px;
+  text-align: left;
+}
+.header-meta b { color: var(--gold); display: block; }
+
+.hero-banner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 14px 22px;
+  position: relative;
+  z-index: 1;
+}
+.hero-card {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 20px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 16px;
+  align-items: center;
+  backdrop-filter: blur(6px);
+}
+.hero-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 2px solid var(--gold);
+  box-shadow: 0 8px 22px rgba(0,0,0,.25);
+}
+.hero-text h2 { font-size: 1.3rem; font-weight: 900; margin-bottom: 6px; }
+.hero-text p { opacity: .92; font-size: .95rem; margin-bottom: 4px; }
+.hero-text .tag {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 800;
+  font-size: .8rem;
+  padding: 3px 11px;
+  border-radius: 999px;
+  margin-top: 6px;
+}
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 22px 14px 40px;
+  flex: 1;
+  width: 100%;
+}
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--navy);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-title::before {
+  content: "";
+  width: 5px; height: 22px;
+  background: var(--gold);
+  border-radius: 3px;
+}
+
+.grades {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 10px;
+  margin-bottom: 26px;
+}
+.grade-btn {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 8px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--navy);
+  transition: .15s;
+  box-shadow: var(--shadow);
+}
+.grade-btn:hover, .grade-btn.active {
+  border-color: var(--gold);
+  background: var(--navy);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.grade-btn small {
+  display: block;
+  font-size: .75rem;
+  font-weight: 600;
+  opacity: .85;
+  margin-top: 2px;
+}
+
+.subjects-panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  min-height: 220px;
+}
+.subjects-panel .empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 36px 16px;
+  font-size: 1rem;
+}
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+.subj-card {
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: .15s;
+}
+.subj-card:hover {
+  border-color: var(--teal);
+  box-shadow: 0 6px 16px rgba(15,139,141,.12);
+}
+.subj-card h3 { font-size: 1rem; font-weight: 800; color: var(--navy); }
+.subj-meta {
+  font-size: .8rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.subj-meta span {
+  background: #eef2ff;
+  color: #3730a3;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.subj-actions { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-weight: 800;
+  font-size: .88rem;
+  transition: .15s;
+}
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-primary:hover { background: #1b2a4a; }
+.btn-gold { background: var(--gold); color: var(--navy); }
+.btn-gold:hover { filter: brightness(1.05); }
+
+footer {
+  background: var(--navy);
+  color: #e2e8f0;
+  text-align: center;
+  padding: 26px 14px;
+}
+footer b { color: #fff; font-size: 1.05rem; }
+footer .gold { color: var(--gold); }
+footer a.gold { text-decoration: underline; }
+footer small { display: block; margin-top: 8px; opacity: .8; font-size: .85rem; }
+footer .school-line { margin: 6px 0; font-size: .95rem; }
+
+/* ===== Platform Frame (full screen) ===== */
+#platform-view {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #fff;
+  flex-direction: column;
+}
+#platform-view.active { display: flex; }
+
+.platform-bar {
+  flex: none;
+  background: var(--navy);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.2);
+  z-index: 2;
+}
+.platform-bar .back-btn {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.25);
+  color: #fff;
+  font-weight: 800;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: .92rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: .15s;
+}
+.platform-bar .back-btn:hover { background: var(--gold); color: var(--navy); }
+.platform-bar .title {
+  font-weight: 800;
+  font-size: .95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+.platform-bar .school {
+  font-size: .8rem;
+  opacity: .85;
+  display: none;
+}
+@media (min-width: 700px) {
+  .platform-bar .school { display: block; }
+}
+
+#platform-frame {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: #fff;
+}
+
+@media (max-width: 720px) {
+  .hero-card { grid-template-columns: 1fr; }
+  .hero-card img { height: 160px; order: -1; }
+  .header-meta { margin-inline-start: 0; width: 100%; text-align: center; }
+  .grades { grid-template-columns: repeat(4, 1fr); }
+  .grade-btn { font-size: .98rem; padding: 12px 4px; }
+}
+@media (max-width: 420px) {
+  .grades { grid-template-columns: repeat(2, 1fr); }
+}
+
+.subj-actions .btn { flex: 1 1 130px; flex-direction: column; gap: 0; line-height: 1.35; text-align: center; }
+.subj-actions .btn small { font-weight: 600; font-size: .72rem; opacity: .85; }
+.btn-off { background: #e2e8f0; color: var(--muted); cursor: not-allowed; }
+.platform-bar .newtab { font-size: .8rem; font-weight: 700; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); padding: 7px 12px; border-radius: 10px; white-space: nowrap; }
+.platform-bar .newtab:hover { background: var(--gold); color: var(--navy); }
+.btn:focus-visible, .grade-btn:focus-visible, .back-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+@media (max-width: 520px) { .platform-bar { flex-wrap: wrap; gap: 6px 8px; } .platform-bar .title { order: 3; flex-basis: 100%; white-space: normal; } .platform-bar .newtab { margin-inline-start: auto; } .platform-bar .title { font-size: .8rem; } .platform-bar .back-btn { padding: 8px 10px; font-size: .82rem; } .platform-bar .newtab { padding: 7px 8px; } }
 </style>
 </head>
 <body>
+
+<!-- ========== PORTAL ========== -->
 <div id="portal">
 <header>
   <div class="header-inner">
@@ -79,21 +362,24 @@ footer small{display:block;margin-top:8px;opacity:.8;font-size:.85rem}footer .sc
         <h2>مرحباً بطلاب مدرسة مصعب بن الزبير 🌟</h2>
         <p>اختر صفك ثم المادة لتدخل منصة المذاكرة الكاملة.</p>
         <p>تحت إشراف <strong>أ. نصر الشبيبي</strong></p>
-        <span class="tag">الصفوف 5 – 12 • 148 منصة جاهزة</span>
+        <span class="tag" id="platform-count">الصفوف 5 – 12</span>
       </div>
       <img src="assets/school_hero.jpg" alt="مدرسة مصعب بن الزبير" onerror="this.style.display='none'">
     </div>
   </div>
 </header>
+
 <main>
   <h2 class="section-title">اختر الصف</h2>
   <div class="grades" id="grades"></div>
+
   <h2 class="section-title">مواد <span id="selected-grade-label">الصف</span></h2>
   <div class="subjects-panel">
     <div class="empty" id="empty-msg">اختر صفك من الأعلى لعرض المواد المتاحة</div>
     <div class="subjects-grid" id="subjects" style="display:none"></div>
   </div>
 </main>
+
 <footer>
   <div><b>مذاكرتي بلس | من معلّم بلس</b></div>
   <div class="school-line">تحت إشراف أ. نصر الشبيبي</div>
@@ -102,24 +388,115 @@ footer small{display:block;margin-top:8px;opacity:.8;font-size:.85rem}footer .sc
   <small>منصة تعليمية مستقلة تستند إلى مصادر وزارة التعليم في سلطنة عُمان</small>
 </footer>
 </div>
+
+<!-- ========== PLATFORM VIEW (منصة المادة تُعرض كما هي دون تعديل) ========== -->
 <div id="platform-view">
   <div class="platform-bar">
-    <button class="back-btn" onclick="closePlatform()" type="button">← رجوع للمنصة</button>
+    <button class="back-btn" id="back-btn" type="button">→ رجوع إلى مذاكرتي بلس</button>
     <div class="title" id="platform-title">المنصة</div>
+    <a class="newtab" id="platform-newtab" href="#" target="_blank" rel="noopener" title="فتح المنصة في نافذة مستقلة">↗ نافذة مستقلة</a>
     <div class="school">مدرسة مصعب بن الزبير • أ. نصر الشبيبي</div>
   </div>
-  <iframe id="platform-frame" title="منصة المذاكرة" allowfullscreen></iframe>
+  <iframe id="platform-frame" title="منصة المذاكرة" allow="fullscreen; autoplay; clipboard-write" allowfullscreen></iframe>
 </div>
+
+<script src="assets/platforms-index.js"></script>
 <script>
-/* DATA and full logic embedded in complete local package - this is a compact bootstrap.
-   Full index with all grade/subject DATA is in the ZIP. Upload Grade folders for platforms. */
-const DATA = {};
-const gradeNames={"5":"الصف الخامس","6":"الصف السادس","7":"الصف السابع","8":"الصف الثامن","9":"الصف التاسع","10":"الصف العاشر","11":"الصف الحادي عشر","12":"الصف الثاني عشر"};
-function renderGrades(){document.getElementById("grades").innerHTML="<p style='padding:20px;color:#64748b;text-align:center'>يرجى رفع ملفات المشروع الكاملة (مجلدات Grade_05 إلى Grade_12 مع index.html الكامل) من الحزمة ZIP حتى تظهر المواد والمنصات.</p>";}
-function selectGrade(){}
-function openPlatform(file,title){window.open(file,"_blank");}
-function closePlatform(){}
+/* مصدر البيانات الوحيد: assets/platforms-index.js (يُولَّد من INDEX.csv بواسطة tools/build_index.py) */
+const INDEX = (window.PLATFORMS_INDEX && window.PLATFORMS_INDEX.platforms) || [];
+const gradeNames = {
+  5:"الصف الخامس",6:"الصف السادس",7:"الصف السابع",8:"الصف الثامن",
+  9:"الصف التاسع",10:"الصف العاشر",11:"الصف الحادي عشر",12:"الصف الثاني عشر"
+};
+const semNames = {1:"الفصل الأول",2:"الفصل الثاني"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* تجميع: صف ← مادة (slug من اسم الملف) ← فصول */
+const BY_GRADE = {};
+INDEX.forEach(p => {
+  const g = BY_GRADE[p.grade] = BY_GRADE[p.grade] || {};
+  const s = g[p.slug] = g[p.slug] || {slug:p.slug, display:p.display, items:{}};
+  s.items[p.semester] = p;
+});
+const grades = Object.keys(BY_GRADE).map(Number).sort((a,b)=>a-b);
+
+function renderGrades() {
+  $("grades").innerHTML = grades.map(g => {
+    const n = Object.values(BY_GRADE[g]).reduce((a,s)=>a+Object.keys(s.items).length,0);
+    return `<button class="grade-btn" data-g="${g}" type="button">${g}<small>${n} منصة</small></button>`;
+  }).join("");
+  $("grades").onclick = e => {
+    const b = e.target.closest(".grade-btn"); if (b) go("#/g" + b.dataset.g);
+  };
+  $("platform-count").textContent = "الصفوف " + grades[0] + " – " + grades[grades.length-1] +
+    " • " + INDEX.filter(p=>p.available).length + " منصة جاهزة";
+}
+
+function renderSubjects(g) {
+  document.querySelectorAll(".grade-btn").forEach(b => b.classList.toggle("active", +b.dataset.g === g));
+  $("selected-grade-label").textContent = gradeNames[g] || ("الصف " + g);
+  const subs = BY_GRADE[g] ? Object.values(BY_GRADE[g]) : [];
+  const empty = $("empty-msg"), grid = $("subjects");
+  if (!subs.length) { empty.style.display = "block"; grid.style.display = "none"; return; }
+  empty.style.display = "none"; grid.style.display = "grid";
+  grid.innerHTML = subs.map(s => {
+    const sems = Object.keys(s.items).map(Number).sort();
+    const btns = sems.map(t => {
+      const p = s.items[t];
+      const label = semNames[t] || ("الفصل " + t);
+      if (!p.available) return `<span class="btn btn-off" title="${esc(p.status)}">${label} — غير متاح</span>`;
+      return `<a class="btn ${t===1?'btn-primary':'btn-gold'}" href="#/g${g}/${esc(s.slug)}/t${t}"
+         aria-label="${esc(s.display)} — ${label}">${label} ←
+         <small>${p.lessons} درسًا • ${p.questions} سؤالًا</small></a>`;
+    }).join("");
+    return `<div class="subj-card"><h3>${esc(s.display)}</h3><div class="subj-actions">${btns}</div></div>`;
+  }).join("");
+}
+
+function showPortal() {
+  $("platform-view").classList.remove("active");
+  $("platform-frame").src = "about:blank";
+  $("portal").classList.remove("hidden");
+  document.body.style.overflow = "";
+}
+
+function openPlatform(g, slug, t) {
+  const p = BY_GRADE[g] && BY_GRADE[g][slug] && BY_GRADE[g][slug].items[t];
+  if (!p || !p.available) { go("#/g" + g); return; }
+  $("platform-title").textContent = BY_GRADE[g][slug].display + " — " + (gradeNames[g]||"") + " — " + (semNames[t]||"");
+  $("platform-newtab").href = p.file;
+  $("platform-view").classList.add("active");
+  $("portal").classList.add("hidden");
+  document.body.style.overflow = "hidden";
+  const f = $("platform-frame");
+  if (f.dataset.cur !== p.file || f.src === "about:blank") { f.dataset.cur = p.file; f.src = p.file; }
+}
+
+/* التوجيه بالروابط: #/g7 ، #/g7/science/t2 — زر الرجوع في المتصفح يعمل طبيعيًا */
+function go(h) { if (location.hash === h) route(); else location.hash = h; }
+function route() {
+  const m = location.hash.match(/^#\/g(\d+)(?:\/([^\/]+)\/t(\d))?$/);
+  if (!m) { showPortal(); const last = lastGrade(); if (last) renderSubjects(last); return; }
+  const g = +m[1];
+  if (m[2]) { openPlatform(g, decodeURIComponent(m[2]), +m[3]); return; }
+  showPortal(); renderSubjects(g); saveGrade(g);
+  document.querySelector(".subjects-panel").scrollIntoView({behavior:"smooth", block:"start"});
+}
+function saveGrade(g){ try{ localStorage.setItem("mudhakarti_portal_last_grade", g); }catch(e){} }
+function lastGrade(){ try{ const v=+localStorage.getItem("mudhakarti_portal_last_grade"); return BY_GRADE[v]?v:0; }catch(e){ return 0; } }
+
+function closePlatform() {
+  /* العودة للصف نفسه؛ إن فُتحت المنصة مباشرة برابط نذهب لقائمة الصف */
+  const m = location.hash.match(/^#\/g(\d+)/);
+  go(m ? "#/g" + m[1] : "#");
+}
+$("back-btn").onclick = closePlatform;
+window.addEventListener("hashchange", route);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("platform-view").classList.contains("active")) closePlatform(); });
+
 renderGrades();
+route();
 </script>
 </body>
 </html>
